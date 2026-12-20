@@ -1,0 +1,79 @@
+client:
+  slug: example-redwood-automation
+  name: Redwood Industrial Automation
+  domain: redwoodautomation.example
+  website: https://redwoodautomation.example
+  created: 2027-01-05
+  status: copy
+
+contacts:
+  approver_name: Dana Whitfield
+  approver_role: Founder and President
+  report_cadence: weekly
+
+offer:
+  summary: Designs, builds and installs robotic cells and controls upgrades for mid-size manufacturers.
+  lead_product: Robotic palletizing and end-of-line automation cells
+  wedge: Half-day line assessment that ends with a written downtime and throughput estimate
+  backend: Full cell design, build, install and support contract
+  typical_acv_usd: 150000-600000
+  typical_sales_cycle_days: 90-240
+
+icp:
+  business_model: B2B
+  industries_include: [food and beverage manufacturing, packaging, consumer goods manufacturing, plastics]
+  keywords_include: [food manufacturer, packaging manufacturer, bottling, contract packaging, plastics manufacturer]
+  industries_exclude: []
+  employee_min: 50
+  employee_max: 1000
+  geography: [United States]
+  decision_maker_titles: [Owner, President, CEO, General Manager, VP Operations, Director of Operations, Plant Manager]
+  title_excludes: [HR, IT, Accounting, Administrative Assistant]
+  min_acv_usd: null
+
+hard_excludes:
+  - code: competitor
+    rule: Other automation integrators and robotics distributors
+  - code: existing_customer
+    rule: Current Redwood customers (client supplies the list)
+  - code: consumer
+    rule: Sells mainly to consumers
+  - code: closed
+    rule: Closed, inactive or parked websites
+
+soft_flags:
+  - code: heavy_bid
+    rule: Mostly public-sector or formal-bid buyers
+
+suppression:
+  blocklist_source: sequencer
+
+case_studies:
+  - id: cs1
+    customer_descriptor: a mid-size snack food plant in the Midwest
+    name_ok_in_copy: false
+    situation: Manual end-of-line palletizing limited output on two lines
+    what_we_did: Installed two robotic palletizing cells and retrained line staff
+    outcome: About 30% more cases shipped per shift within 4 months
+    similar_to: [food and beverage plants, contract packagers]
+  - id: cs2
+    customer_descriptor: a regional bottling company
+    name_ok_in_copy: false
+    situation: Frequent stoppages on an aging conveyor and controls system
+    what_we_did: Controls upgrade and conveyor replacement during a planned shutdown
+    outcome: Unplanned downtime cut by about a third in the first quarter
+    similar_to: [bottling, packaging]
+
+voice:
+  tone: direct, practical, plain
+  sender_name_style: first_name_only
+  signature_company_line: Redwood Industrial Automation
+  banned_phrases: [Industry 4.0, synergy, cutting-edge]
+  positive_reply_offer: one-page assessment overview
+
+sequencer:
+  provider: smartlead
+  workspace_note: agency workspace
+
+approvals:
+  required_gates: [profile, offer, list, copy, draft_readback, weekly_report]

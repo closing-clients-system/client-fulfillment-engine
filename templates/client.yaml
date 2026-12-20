@@ -1,0 +1,68 @@
+client:
+  slug: <client-slug>
+  name: <Client Name>
+  domain: <domain.example>
+  website: https://<domain.example>
+  created: <YYYY-MM-DD>
+  status: onboarding          # onboarding | research | list | copy | draft-loaded | live | paused
+
+contacts:
+  approver_name: <client-side approver>
+  approver_role: <title>
+  report_cadence: weekly
+
+offer:
+  summary: <what they sell, their words>
+  lead_product: <what cold email leads with>
+  wedge: <low-risk first step>
+  backend: <what is sold after the wedge>
+  typical_acv_usd: <range>
+  typical_sales_cycle_days: <range>
+
+icp:
+  business_model: B2B
+  industries_include: []
+  keywords_include: []        # AI Ark company keywords
+  industries_exclude: []      # only if the client asked
+  employee_min: 20
+  employee_max: 500
+  geography: [United States]
+  decision_maker_titles: []
+  title_excludes: []
+  min_acv_usd: null
+
+hard_excludes:                # always cut, with a code
+  - code: competitor
+    rule: <named competitors>
+  - code: existing_customer
+    rule: <current customers and partners>
+  - code: consumer
+    rule: Sells mainly to consumers
+
+soft_flags: []                # never auto-cut; label MAYBE for manual review
+
+suppression:
+  blocklist_source: sequencer  # pull live blocklist (GET only) before each load
+
+case_studies:
+  - id: cs1
+    customer_descriptor: <anonymous descriptor or approved name>
+    name_ok_in_copy: false
+    situation: <what was wrong before>
+    what_we_did: <what the client delivered>
+    outcome: <result with number and timeframe, only if stated by client>
+    similar_to: []            # prospect types this case resembles
+
+voice:
+  tone: direct, peer-to-peer, plain
+  sender_name_style: first_name_only
+  signature_company_line: <client company name>
+  banned_phrases: []
+  positive_reply_offer: one-pager
+
+sequencer:
+  provider: smartlead         # smartlead | plusvibe | instantly
+  workspace_note: <label only, no IDs or keys>
+
+approvals:
+  required_gates: [profile, offer, list, copy, draft_readback, weekly_report]
