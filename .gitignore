@@ -1,0 +1,46 @@
+# Secrets
+.env
+.env.*
+!.env.example
+clients/*/credentials.env
+
+# Prospect lists and generated output. Never commit CSVs.
+clients/*/data/*.csv
+clients/*/data/**
+clients/*/output/
+clients/*/03-lists/**/*.csv
+clients/*/03-lists/**/raw/
+clients/*/03-lists/**/cleaned/
+clients/*/03-lists/**/scrapes/
+clients/*/03-lists/**/lead_info/
+clients/*/03-lists/**/scored/
+clients/*/03-lists/**/variables/
+clients/*/03-lists/**/excluded/
+clients/*/03-lists/**/send-ready.csv
+*.csv
+!clients/example-redwood-automation/**/*.csv
+
+# Keep the synthetic example client. Ignore other live client folders.
+clients/*
+!clients/example-redwood-automation/
+!clients/example-redwood-automation/**
+
+# Re-ignore secrets and generated output even under the example client.
+clients/**/credentials.env
+clients/**/output/
+clients/**/data/*.csv
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+.cache/
